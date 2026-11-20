@@ -83,6 +83,9 @@ void loop(){
 
 // int c = map(analogRead(A13), 0, 1023, 0, 255); // LEDS
 // analogWrite(A14, c); // LEDS
+//thinking about setting up an eq here.
+sgtl5000_1.eqSelect(3); //5 band graphic equalizer
+// sgtl5000_1.eqBands(-0.4f, -11.0f, -0.1f, 0.1f, 0.2f); //bass, mid_bass, midrange, mid_treble, treble|| This should add a low-low mid cut, and a treble boost
 
 if(digitalRead(36) == HIGH) //mode selector
 {
