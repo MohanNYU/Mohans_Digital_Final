@@ -79,24 +79,8 @@ AudioControlSGTL5000     sgtl5000_1;     //xy=684,110
 // Anyways... I got this array from a 200 point sample read of an IR on my computer from Python
 // the code was using numpy and a soundfile library. All open source, stuff I got from the web
 // the idea was getting something that could do Fast Fourier Transform on an Ir i put in without any on board processing.
-//I'm going to run this into a ladder filter (size 200 so the cpu usage isn't too crazy. Normal size on PY is tens of thousands)
-const short array[200] = {10000,  3709,  2054,  2587,  1135,   555,   417,   587,   405,   301,   178,   199,
-240,   148,    86   ,105,   123   , 76,    71   , 66,    67  ,  48,    46   , 28,
-39,    44,    22  ,  23 ,   22  ,  24 ,   28  ,  21 ,   15 ,   18 ,   20  ,  13,
-12,    10,    12 ,    8  ,   9 ,    5  ,   8 ,    7  ,   8,     7  ,   5 ,    6,
-5,     5 ,    4,     4   ,  4,     6   ,  4,     2   ,  3     ,4   ,  4,     4,
-3,     2  ,   4     ,3    , 2     ,2    , 3     ,4    , 2    , 2    , 2     ,3,
-3,     2   ,  2    , 2     ,3    , 2     ,2    , 1     ,2   ,  2     ,1    , 1,
-2,     2    , 2   ,  1,     1   ,  2     ,2   ,  1,     1  ,   1,     1   ,  1,
-1,     1    , 2  ,   2 ,    1  ,   1,     1  ,   2 ,    1 ,    1 ,    1  ,   2,
-1,     1,     1 ,    1  ,   1 ,    1 ,    1 ,    1  ,   1,     1  ,   1 ,    1,
-1,     1 ,    1,     1   ,  1,     1  ,   1,     1   ,  1     ,1   ,  1     ,1,
-1,     1  ,   1     ,1    , 1     ,1   ,  1     ,1    , 1    , 1    , 1    , 1,
-1,     1   ,  1    , 1     ,1    , 1    , 1    , 1     ,1   ,  1     ,1   ,  1,
-1,     1    , 1   ,  1,     1   ,  1     ,1   ,  1,     1  ,   1,     1  ,   1,
-1,    1     , 1  ,   1 ,    1  ,   1,     1  ,   1 ,    1 ,    1 ,    1 ,    1,
-1,     1    , 1 ,    1  ,   1 ,    1 ,    1 ,    1  ,   1,     1  ,   1,     1,
-1,     1    , 1,     1   ,  1,     1  ,   1,     1};
+//I'm going to run this into a FIR filter (size 200 so the cpu usage isn't too crazy. Normal size on PY is tens of thousands)
+const short array[200] = {3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 15, 16, 17, 17, 17, 18, 19, 19, 20, 20, 21, 22, 23, 23, 24, 24, 25, 26, 26, 27, 27, 28, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 31, 31, 31, 30, 30, 30, 30, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 28, 28, 29, 28, 28, 27, 27, 27, 27, 27, 26, 26, 26, 27, 27, 27, 27, 26, 25, 26, 25, 24, 23, 18, 25, 29, 29, 29, 28, 26, 25, 25, 26, 25, 24, 24, 23, 23, 24, 21, 15, 22, 26, 23, 23, 24, 21, 23, 21, 22, 23, 24, 25, 24, 21, 22, 22, 23, 26, 27, 30, 30, 31, 28, 25, 25, 27, 30, 28, 25, 25, 29, 28, 25, 24, 27, 27, 25, 25, 26, 26, 23, 19, 11, 21, 23, 23, 22, 19, 17, 15, 13, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 30, 30, 20, 20, 10, 0, 0, 0, 4, 5, 5, 4, 5, 2, 0, 10, 0, 0, 0, 10, 0, 0};
 
 // const short test[200];
 
@@ -164,7 +148,7 @@ void mode1(){
 
   updateWaveTable1(b);
 
-  mixer1.gain(0, 0.3); //lower the damn volume
+  mixer1.gain(0, 1); //lower the damn volume
   mixer1.gain(1, 0.0); //adjusting mixer gain
   mixer1.gain(2, 0.0);
 //above is mixer gain for the distortion channel
@@ -220,7 +204,7 @@ if(b <= .5){
   mixer1.gain(2, 0.0);
 } else{
   mixer1.gain(2, 0.3);
-freeverb1.roomsize(b); //reverb controlled by b knob
+freeverb1.roomsize(b); //reverb controlled by b knob. b knob is mapped from 0 to 50
 freeverb1.damping(b);
 }
 }
